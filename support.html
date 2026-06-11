@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Wealth — Admin Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--teal:#0AB68B;--teal-light:#0dcaa0;--navy:#0B1F3A;--navy-deep:#07152b;--navy-light:#112d4e;
+--card:#0f2744;--card-hover:#132f50;--bg:#060e1a;--text:#e8edf5;--text-muted:#7a8ba7;
+--border:rgba(255,255,255,.06);--glass:rgba(255,255,255,.04);--glass-border:rgba(255,255,255,.08);
+--radius:12px;--radius-sm:8px;--radius-lg:16px;--sidebar-w:260px;
+--amber:#F59E0B;--red:#EF4444;--blue:#3B82F6;
+}
+html{font-size:16px}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Instrument Serif',serif;font-weight:400}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ── Sidebar ── */
+.sidebar{
+width:var(--sidebar-w);min-height:100vh;padding:28px 18px;display:flex;flex-direction:column;gap:8px;
+background:linear-gradient(175deg,#0d2240 0%,#07152b 55%,#040d1a 100%);
+border-right:1px solid var(--border);position:fixed;left:0;top:0;z-index:100;
+}
+.sidebar .logo{display:flex;align-items:center;gap:10px;padding:0 10px;margin-bottom:28px}
+.logo-icon{
+width:36px;height:36px;border-radius:10px;
+background:linear-gradient(135deg,var(--teal),#07856a);display:flex;align-items:center;justify-content:center;
+font-family:'Instrument Serif',serif;font-size:20px;color:#fff;font-weight:700;
+box-shadow:0 0 18px rgba(10,182,139,.35);
+}
+.logo-text{font-family:'Instrument Serif',serif;font-size:1.25rem;color:#fff;letter-spacing:-.3px}
+.nav-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);padding:0 12px;margin:18px 0 8px}
+.nav-item{
+display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:10px;
+color:var(--text-muted);font-size:.85rem;cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-item.active{
+background:rgba(10,182,139,.1);color:var(--teal);
+box-shadow:inset 3px 0 0 var(--teal);
+}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;opacity:.7}
+.nav-item.active svg{opacity:1}
+.sidebar-footer{margin-top:auto;padding:16px 10px;border-top:1px solid var(--border)}
+.sidebar-footer .user-pill{display:flex;align-items:center;gap:10px}
+.avatar{
+width:38px;height:38px;border-radius:50%;
+background:linear-gradient(135deg,rgba(10,182,139,.5),rgba(10,182,139,.15),rgba(255,255,255,.08));
+border:1.5px solid rgba(10,182,139,.35);
+display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:#fff;
+backdrop-filter:blur(6px);position:relative;overflow:hidden;
+}
+.avatar::before{content:'';position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 60%);pointer-events:none}
+.user-info .name{font-size:.82rem;font-weight:500;color:#fff}
+.user-info .role{font-size:.68rem;color:var(--text-muted)}
+
+/* ── Main ── */
+.main{margin-left:var(--sidebar-w);flex:1;padding:32px 40px 60px;display:flex;flex-direction:column;gap:24px}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between}
+.topbar h1{font-size:1.75rem;color:#fff}
+.status-badge{
+display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;
+font-size:.72rem;font-weight:600;
+background:rgba(10,182,139,.12);color:var(--teal);border:1px solid rgba(10,182,139,.2);
+}
+.status-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* KPI Grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi-card{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;
+display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;
+transition:transform .25s,box-shadow .25s;cursor:default;
+}
+.kpi-card::before{
+content:'';position:absolute;top:0;left:0;right:0;height:3px;
+background:linear-gradient(90deg,var(--teal),#07856a);opacity:0;transition:opacity .3s;
+}
+.kpi-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.kpi-card:hover::before{opacity:1}
+.kpi-label{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px}
+.kpi-value{font-size:1.5rem;font-weight:600;color:#fff}
+.kpi-change{font-size:.72rem;display:flex;align-items:center;gap:4px}
+.kpi-change.up{color:var(--teal)}
+.kpi-change.amber{color:var(--amber)}
+
+/* Alerts section */
+.section-title{font-size:1rem;color:#fff;margin-bottom:12px}
+.alerts-grid{display:flex;flex-direction:column;gap:10px}
+.alert-card{
+display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--radius);
+background:var(--card);border:1px solid var(--border);transition:all .2s;cursor:default;
+}
+.alert-card:hover{background:var(--card-hover);transform:translateX(2px)}
+.alert-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.alert-dot.amber{background:var(--amber);box-shadow:0 0 8px rgba(245,158,11,.4)}
+.alert-dot.blue{background:var(--blue);box-shadow:0 0 8px rgba(59,130,246,.4)}
+.alert-dot.teal{background:var(--teal);box-shadow:0 0 8px rgba(10,182,139,.4)}
+.alert-info{flex:1}
+.alert-title{font-size:.85rem;font-weight:600;color:#fff}
+.alert-desc{font-size:.72rem;color:var(--text-muted);margin-top:2px}
+
+/* Table */
+.table-card{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;
+}
+.table-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
+.table-header h3{font-size:1rem;color:#fff}
+table{width:100%;border-collapse:collapse}
+th{
+padding:12px 18px;text-align:left;font-size:.68rem;font-weight:600;text-transform:uppercase;
+letter-spacing:.8px;color:var(--text-muted);border-bottom:1px solid var(--border);
+}
+td{padding:14px 18px;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text-muted)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+td.name-cell{color:#fff;font-weight:500}
+.status-pill{
+display:inline-block;padding:3px 10px;border-radius:100px;font-size:.68rem;font-weight:600;
+}
+.status-pill.active{background:rgba(10,182,139,.12);color:var(--teal)}
+.status-pill.pending{background:rgba(245,158,11,.12);color:var(--amber)}
+
+/* Quick Actions */
+.actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.action-card{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;
+display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;
+transition:all .25s;text-align:center;
+}
+.action-card:hover{background:var(--card-hover);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.action-icon{
+width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+background:rgba(10,182,139,.1);font-size:20px;
+}
+.action-label{font-size:.82rem;font-weight:600;color:#fff}
+.action-desc{font-size:.7rem;color:var(--text-muted)}
+
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.actions-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0;padding:20px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════ Sidebar ═══════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">Nova Wealth</div>
+  </div>
+  <span class="nav-label">Admin</span>
+  <a class="nav-item active" href="admin.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Overview
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Users
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Risk Alerts
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Compliance
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Reports
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.32 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Settings
+  </a>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="avatar">NK</div>
+      <div class="user-info">
+        <div class="name">Nova Admin</div>
+        <div class="role">System Admin</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════ Main Content ═══════ -->
+<div class="main">
+
+  <div class="topbar">
+    <h1>Admin Console</h1>
+    <div class="status-badge"><span class="dot"></span> All systems operational</div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Total Users</span>
+      <span class="kpi-value mono">98,241</span>
+      <span class="kpi-change up">+1,482 this week</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Total AUM</span>
+      <span class="kpi-value mono">$6.2B</span>
+      <span class="kpi-change up">+1.6% MTD</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Active Sessions</span>
+      <span class="kpi-value mono">1,247</span>
+      <span class="kpi-change up">Live now</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">System Uptime</span>
+      <span class="kpi-value mono">99.97%</span>
+      <span class="kpi-change up">Last 30 days</span>
+    </div>
+  </div>
+
+  <!-- Recent Alerts -->
+  <div>
+    <div class="section-title">Recent Alerts</div>
+    <div class="alerts-grid">
+      <div class="alert-card">
+        <div class="alert-dot amber"></div>
+        <div class="alert-info">
+          <div class="alert-title">High trading volume detected</div>
+          <div class="alert-desc">Trading volume is 340% above average. Automated rebalancing may be delayed.</div>
+        </div>
+      </div>
+      <div class="alert-card">
+        <div class="alert-dot blue"></div>
+        <div class="alert-info">
+          <div class="alert-title">New user spike — 847 signups today</div>
+          <div class="alert-desc">User acquisition is trending 2.4x above daily average. KYC review queue at capacity.</div>
+        </div>
+      </div>
+      <div class="alert-card">
+        <div class="alert-dot teal"></div>
+        <div class="alert-info">
+          <div class="alert-title">Tax season prep — document generation scheduled</div>
+          <div class="alert-desc">2026 Q1 tax documents will be auto-generated on Apr 15. 98,241 users affected.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users Table -->
+  <div class="table-card">
+    <div class="table-header">
+      <h3>Users</h3>
+      <button class="btn btn-ghost" style="font-size:.75rem" onclick="exportData()">Export CSV</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Portfolio Value</th>
+          <th>Status</th>
+          <th>Last Login</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name-cell">Amara Osei</td>
+          <td>amara@example.com</td>
+          <td class="mono" style="color:#fff">$312,480</td>
+          <td><span class="status-pill active">Active</span></td>
+          <td>Jun 10, 2026</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Emeka Nwosu</td>
+          <td>emeka@example.com</td>
+          <td class="mono" style="color:#fff">$58,200</td>
+          <td><span class="status-pill active">Active</span></td>
+          <td>Jun 10, 2026</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Aisha Bello</td>
+          <td>aisha@example.com</td>
+          <td class="mono" style="color:#fff">$648,900</td>
+          <td><span class="status-pill pending">Pending</span></td>
+          <td>Jun 9, 2026</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Tunde Alabi</td>
+          <td>tunde@example.com</td>
+          <td class="mono" style="color:#fff">$22,100</td>
+          <td><span class="status-pill active">Active</span></td>
+          <td>Jun 8, 2026</td>
+        </tr>
+        <tr>
+          <td class="name-cell">Fatima Aliyu</td>
+          <td>fatima@example.com</td>
+          <td class="mono" style="color:#fff">$184,320</td>
+          <td><span class="status-pill active">Active</span></td>
+          <td>Jun 10, 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Quick Actions -->
+  <div>
+    <div class="section-title">Quick Actions</div>
+    <div class="actions-grid">
+      <div class="action-card" onclick="showToast('Broadcast message sent')">
+        <div class="action-icon">&#x1F4E2;</div>
+        <div class="action-label">Broadcast Message</div>
+        <div class="action-desc">Send announcements to all users</div>
+      </div>
+      <div class="action-card" onclick="showToast('Exporting data...')">
+        <div class="action-icon">&#x1F4E5;</div>
+        <div class="action-label">Export Data</div>
+        <div class="action-desc">Download user and transaction data</div>
+      </div>
+      <div class="action-card" onclick="showToast('Opening system settings...')">
+        <div class="action-icon">&#x2699;&#xFE0F;</div>
+        <div class="action-label">System Settings</div>
+        <div class="action-desc">Configure platform parameters</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════ Toast ═══════ -->
+<div class="toast" id="toast" style="position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#112d4e,#0b1f3a);border:1px solid #0AB68B;border-radius:12px;padding:14px 22px;display:flex;align-items:center;gap:10px;font-size:.85rem;color:#fff;z-index:300;transform:translateY(20px);opacity:0;transition:all .35s;pointer-events:none;box-shadow:0 8px 32px rgba(10,182,139,.25)">
+  <span id="toast-msg">Action completed</span>
+</div>
+
+<script>
+function exportData() {
+  showToast('Exporting data...');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  toast.style.transform = 'translateY(0)';
+  toast.style.opacity = '1';
+  toast.style.pointerEvents = 'auto';
+  setTimeout(() => {
+    toast.classList.remove('show');
+    toast.style.transform = 'translateY(20px)';
+    toast.style.opacity = '0';
+    toast.style.pointerEvents = 'none';
+  }, 3000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funding & Transactions | Nova Wealth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --teal: #0AB68B;
+      --teal-light: #10D4A4;
+      --teal-dark: #089A75;
+      --navy: #0B1F3A;
+      --navy-light: #122C4F;
+      --navy-lighter: #1A3A62;
+      --navy-glass: rgba(11, 31, 58, 0.85);
+      --bg: #F4F6F8;
+      --card-bg: #FFFFFF;
+      --text: #1A1A2E;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border: #E5E7EB;
+      --border-light: #F0F0F0;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --info: #3B82F6;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+      --shadow-teal: 0 4px 20px rgba(10,182,139,0.25);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --font-serif: 'Instrument Serif', serif;
+      --font-sans: 'Sora', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 280px;
+      min-height: 100vh;
+      background: linear-gradient(175deg, #0B1F3A 0%, #122C4F 40%, #0E2642 100%);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      padding: 32px 20px 24px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      padding: 0 8px;
+    }
+
+    .sidebar-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-teal);
+    }
+
+    .sidebar-logo-icon svg { width: 22px; height: 22px; }
+
+    .sidebar-logo-text {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .nav-item.active {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      box-shadow: inset 3px 0 0 var(--teal);
+    }
+
+    .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .sidebar-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 16px 8px;
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-top: 8px;
+    }
+
+    .sidebar-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), #0D9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(10,182,139,0.3);
+    }
+
+    .sidebar-user-info { flex: 1; }
+    .sidebar-user-name { color: #fff; font-size: 13px; font-weight: 600; }
+    .sidebar-user-role { color: rgba(255,255,255,0.4); font-size: 11px; margin-top: 2px; }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      margin-left: 280px;
+      padding: 40px 48px 60px;
+      max-width: 1100px;
+    }
+
+    /* ── HEADER ── */
+    .page-header {
+      margin-bottom: 36px;
+    }
+
+    .page-header h1 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-top: 6px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .section-action {
+      font-size: 13px;
+      color: var(--teal);
+      cursor: pointer;
+      font-weight: 500;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+    }
+
+    .section-action:hover { color: var(--teal-dark); }
+
+    /* ── LINKED ACCOUNTS ── */
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .account-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .account-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.3s ease;
+    }
+
+    .account-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .account-card:hover::before { opacity: 1; }
+
+    .account-card-inner {
+      background: var(--card-bg);
+      border-radius: calc(var(--radius-lg) - 2px);
+      padding: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .account-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .bank-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #E8F5F0, #D1FAE5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bank-icon svg { width: 22px; height: 22px; color: var(--teal); }
+
+    .bank-info { flex: 1; }
+    .bank-name { font-size: 15px; font-weight: 600; color: var(--navy); }
+    .bank-number { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 2px; }
+
+    .badge-primary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .account-balance {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      font-family: var(--font-mono);
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    .account-balance span { font-size: 15px; font-weight: 400; color: var(--text-muted); }
+
+    .account-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-sans);
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: rgba(10,182,139,0.04);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .btn-danger-outline:hover {
+      border-color: #EF4444;
+      color: #EF4444;
+      background: rgba(239,68,68,0.04);
+    }
+
+    /* ── DEPOSIT FORM ── */
+    .deposit-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.2px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      pointer-events: none;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--card-bg);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .form-input.has-prefix {
+      padding-left: 34px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(10,182,139,0.1);
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%239CA3AF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .quick-amounts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .quick-amount-btn {
+      padding: 8px 18px;
+      border-radius: 24px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: all 0.2s ease;
+    }
+
+    .quick-amount-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: rgba(10,182,139,0.05);
+    }
+
+    .btn-deposit {
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-teal);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-deposit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(10,182,139,0.35);
+    }
+
+    /* ── TRANSACTIONS ── */
+    .transactions-list {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      transition: background 0.2s ease;
+      cursor: default;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .tx-row:last-child { border-bottom: none; }
+
+    .tx-row:hover {
+      background: linear-gradient(90deg, rgba(10,182,139,0.04) 0%, transparent 100%);
+    }
+
+    .tx-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tx-icon svg { width: 20px; height: 20px; }
+
+    .tx-icon.green { background: rgba(16,185,129,0.1); color: #10B981; }
+    .tx-icon.blue { background: rgba(59,130,246,0.1); color: #3B82F6; }
+    .tx-icon.orange { background: rgba(245,158,11,0.1); color: #F59E0B; }
+    .tx-icon.purple { background: rgba(139,92,246,0.1); color: #8B5CF6; }
+    .tx-icon.teal { background: rgba(10,182,139,0.1); color: var(--teal); }
+
+    .tx-info { flex: 1; }
+    .tx-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+    .tx-date { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .tx-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.2px;
+    }
+
+    .tx-badge.completed { background: rgba(16,185,129,0.1); color: #059669; }
+    .tx-badge.scheduled { background: rgba(245,158,11,0.1); color: #D97706; }
+    .tx-badge.tax { background: rgba(139,92,246,0.1); color: #7C3AED; }
+
+    .tx-amount {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      min-width: 100px;
+      text-align: right;
+    }
+
+    .tx-amount.positive { color: #059669; }
+    .tx-amount.negative { color: #DC2626; }
+    .tx-amount.neutral { color: var(--text-secondary); }
+
+    /* ── TIPS ── */
+    .tips-card {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      color: #fff;
+    }
+
+    .tips-card h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .tip-item {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+
+    .tip-item:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    .tip-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .tip-icon svg { width: 18px; height: 18px; color: #fff; }
+
+    .tip-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .tip-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      width: 440px;
+      max-width: 90vw;
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover { background: #FEE2E2; color: #DC2626; }
+
+    .modal h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .modal .form-group { margin-bottom: 16px; }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+    }
+
+    .btn-cancel:hover { border-color: var(--text-muted); }
+
+    .btn-link {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+      box-shadow: var(--shadow-teal);
+    }
+
+    .btn-link:hover { box-shadow: 0 4px 20px rgba(10,182,139,0.35); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 24px; }
+      .accounts-grid { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="sidebar-logo-text">Nova Wealth</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="portfolio.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+        Portfolio
+      </a>
+      <a href="funding.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M6 16h4"/></svg>
+        Funding
+      </a>
+      <a href="goals.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        Goals
+      </a>
+      <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Reports
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">AO</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name">Adewale Ogundimu</div>
+        <div class="sidebar-user-role">Premium Plan</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <h1>Funding & Transactions</h1>
+      <p>Manage your linked accounts, deposits, and track your transaction history.</p>
+    </div>
+
+    <!-- LINKED ACCOUNTS -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Linked Accounts</h2>
+        <button class="section-action" onclick="openModal()">+ Add account</button>
+      </div>
+      <div class="accounts-grid">
+
+        <!-- Account 1 -->
+        <div class="account-card">
+          <div class="account-card-inner">
+            <div class="account-card-top">
+              <div class="bank-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 10v11"/><path d="M12 10v11"/><path d="M16 10v11"/></svg>
+              </div>
+              <div class="bank-info">
+                <div class="bank-name">GTBank</div>
+                <div class="bank-number">•••• •••• •••• 4821</div>
+              </div>
+              <span class="badge-primary">Primary</span>
+            </div>
+            <div class="account-balance"><span>$</span>12,450<span>.00</span></div>
+            <div class="account-actions">
+              <button class="btn-sm btn-outline" disabled>Set primary</button>
+              <button class="btn-sm btn-danger-outline">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account 2 -->
+        <div class="account-card">
+          <div class="account-card-inner">
+            <div class="account-card-top">
+              <div class="bank-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 10v11"/><path d="M12 10v11"/><path d="M16 10v11"/></svg>
+              </div>
+              <div class="bank-info">
+                <div class="bank-name">Zenith Bank</div>
+                <div class="bank-number">•••• •••• •••• 2290</div>
+              </div>
+            </div>
+            <div class="account-balance"><span>$</span>4,100<span>.00</span></div>
+            <div class="account-actions">
+              <button class="btn-sm btn-outline">Set primary</button>
+              <button class="btn-sm btn-danger-outline">Remove</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DEPOSIT FORM -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Make a Deposit</h2>
+      </div>
+      <div class="deposit-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Amount</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">$</span>
+              <input type="text" class="form-input has-prefix" placeholder="0.00" id="depositAmount">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">From Account</label>
+            <select class="form-select">
+              <option>GTBank •••• 4821</option>
+              <option>Zenith Bank •••• 2290</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label class="form-label">Destination</label>
+            <select class="form-select">
+              <option>Investment Portfolio</option>
+              <option>Home Purchase Goal</option>
+              <option>Cash Account</option>
+            </select>
+          </div>
+        </div>
+        <div class="quick-amounts">
+          <button class="quick-amount-btn" onclick="setAmount('500')">$500</button>
+          <button class="quick-amount-btn" onclick="setAmount('1000')">$1,000</button>
+          <button class="quick-amount-btn" onclick="setAmount('2500')">$2,500</button>
+          <button class="quick-amount-btn" onclick="setAmount('5000')">$5,000</button>
+        </div>
+        <button class="btn-deposit">Deposit Funds</button>
+      </div>
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Recent Transactions</h2>
+        <button class="section-action">View all</button>
+      </div>
+      <div class="transactions-list">
+
+        <div class="tx-row">
+          <div class="tx-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-name">Auto-rebalance</div>
+            <div class="tx-date">Jun 10, 2026</div>
+          </div>
+          <span class="tx-badge completed">Completed</span>
+          <div class="tx-amount positive">+$2,180</div>
+        </div>
+
+        <div class="tx-row">
+          <div class="tx-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M6 16h4"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-name">Monthly deposit</div>
+            <div class="tx-date">Jun 5, 2026</div>
+          </div>
+          <span class="tx-badge completed">Completed</span>
+          <div class="tx-amount positive">+$1,500</div>
+        </div>
+
+        <div class="tx-row">
+          <div class="tx-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-name">Home goal allocation</div>
+            <div class="tx-date">Jun 1, 2026</div>
+          </div>
+          <span class="tx-badge scheduled">Scheduled</span>
+          <div class="tx-amount negative">-$600</div>
+        </div>
+
+        <div class="tx-row">
+          <div class="tx-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-name">Tax-loss harvest</div>
+            <div class="tx-date">May 28, 2026</div>
+          </div>
+          <span class="tx-badge tax">Tax benefit</span>
+          <div class="tx-amount neutral">$820 saved</div>
+        </div>
+
+        <div class="tx-row">
+          <div class="tx-icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="tx-info">
+            <div class="tx-name">Dividend payment</div>
+            <div class="tx-date">May 15, 2026</div>
+          </div>
+          <span class="tx-badge completed">Completed</span>
+          <div class="tx-amount positive">+$342</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="section">
+      <div class="tips-card">
+        <h3>Ways to optimize your funding</h3>
+        <div class="tips-grid">
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="tip-title">Set up Auto-Deposit</div>
+            <div class="tip-desc">Automatically deposit $500 every month to stay on track with your portfolio goals.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="tip-title">Tax-Loss Harvesting</div>
+            <div class="tip-desc">Enable automated tax-loss harvesting to offset gains and reduce your tax liability.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+            </div>
+            <div class="tip-title">Consolidate Accounts</div>
+            <div class="tip-desc">Link all your bank accounts for a unified view and easier fund management.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="linkModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+      </button>
+      <h2>Link New Bank Account</h2>
+      <p>Connect your bank account securely to start funding your portfolio.</p>
+
+      <div class="form-group">
+        <label class="form-label">Bank Name</label>
+        <select class="form-select">
+          <option value="">Select your bank</option>
+          <option>Guaranty Trust Bank (GTBank)</option>
+          <option>Zenith Bank</option>
+          <option>Access Bank</option>
+          <option>United Bank for Africa (UBA)</option>
+          <option>First Bank of Nigeria</option>
+          <option>Fidelity Bank</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Account Number</label>
+        <input type="text" class="form-input" placeholder="Enter 10-digit account number" maxlength="10" style="font-family: var(--font-mono);">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Routing Number</label>
+        <input type="text" class="form-input" placeholder="Enter routing number" maxlength="9" style="font-family: var(--font-mono);">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-link" onclick="closeModal()">Link Account</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      const overlay = document.getElementById('linkModal');
+      overlay.classList.add('active');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('linkModal');
+      overlay.classList.remove('active');
+    }
+
+    document.getElementById('linkModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    function setAmount(val) {
+      const input = document.getElementById('depositAmount');
+      const num = parseInt(val);
+      input.value = num.toLocaleString('en-US');
+    }
+  </script>
+
+</body>
+</html>

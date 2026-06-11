@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Wealth — Create Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --teal: #0AB68B;
+  --teal-light: #3dd9a8;
+  --teal-dark: #089a74;
+  --navy: #0B1F3A;
+  --navy-deep: #071529;
+  --navy-light: #112d52;
+  --white: #ffffff;
+  --gray-50: #f8fafb;
+  --gray-100: #f0f3f5;
+  --gray-200: #e2e7eb;
+  --gray-300: #c8d0d8;
+  --gray-400: #94a3b3;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --error: #ef4444;
+  --font-display: 'Instrument Serif', serif;
+  --font-body: 'Sora', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--navy-deep);
+  color: var(--gray-700);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ── LEFT PANEL ────────────────────────────────────── */
+.left-panel {
+  position: relative;
+  width: 46%;
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 40%, #0d2a4f 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 72px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Animated radial gradient orbs */
+.left-panel .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.35;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.left-panel .orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--teal) 0%, transparent 70%);
+  top: -120px;
+  left: -100px;
+  animation: orbFloat1 12s ease-in-out infinite;
+}
+
+.left-panel .orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+  bottom: -80px;
+  right: -60px;
+  animation: orbFloat2 15s ease-in-out infinite;
+}
+
+.left-panel .orb-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, var(--teal-light) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  animation: orbFloat3 10s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, 30px) scale(1.05); }
+  66% { transform: translate(-20px, 50px) scale(0.95); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-30px, -40px) scale(1.1); }
+  66% { transform: translate(20px, -20px) scale(0.9); }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* Grid pattern overlay */
+.left-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.left-content {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 56px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--white);
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(10,182,139,0.35);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 40px rgba(10,182,139,0.3), 0 0 80px rgba(10,182,139,0.1);
+}
+
+.left-heading {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+
+.left-heading em {
+  font-style: italic;
+  color: var(--teal-light);
+}
+
+.left-sub {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--gray-400);
+  margin-bottom: 48px;
+  max-width: 380px;
+}
+
+.trust-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.trust-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--gray-300);
+  line-height: 1.5;
+}
+
+.trust-check {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background: rgba(10,182,139,0.12);
+  border: 1px solid rgba(10,182,139,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trust-check svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--teal);
+  stroke-width: 2.5;
+  fill: none;
+}
+
+/* ── RIGHT PANEL ───────────────────────────────────── */
+.right-panel {
+  flex: 1;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.right-panel::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(10,182,139,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gray-200);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.step-dot.active {
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(10,182,139,0.15);
+}
+
+.step-dot.completed {
+  background: var(--teal);
+}
+
+.step-dot.completed::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.step-connector {
+  width: 40px;
+  height: 2px;
+  background: var(--gray-200);
+  transition: background 0.4s ease;
+}
+
+.step-connector.active {
+  background: var(--teal);
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.form-subtitle {
+  font-size: 14px;
+  color: var(--gray-500);
+  text-align: center;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.social-btn:hover {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(10,182,139,0.08);
+  transform: translateY(-1px);
+}
+
+.social-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gray-200), transparent);
+}
+
+.divider span {
+  font-size: 12px;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-600);
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--navy);
+  background: var(--white);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.form-group input::placeholder {
+  color: var(--gray-400);
+}
+
+.form-group input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(10,182,139,0.1);
+}
+
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.password-toggle:hover {
+  color: var(--gray-600);
+}
+
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  margin-top: 1px;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  font-size: 13px;
+  color: var(--gray-500);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.checkbox-group label a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.checkbox-group label a:hover {
+  text-decoration: underline;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(10,182,139,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(10,182,139,0.4);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--gray-500);
+}
+
+.login-link a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* ── MFA STEP ──────────────────────────────────────── */
+.mfa-container {
+  display: none;
+  text-align: center;
+}
+
+.mfa-container.active {
+  display: block;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+.mfa-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(10,182,139,0.1) 0%, rgba(10,182,139,0.05) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.mfa-icon svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--teal);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.mfa-inputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 28px 0;
+}
+
+.mfa-input {
+  width: 52px;
+  height: 62px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--navy);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 14px;
+  background: var(--white);
+  outline: none;
+  transition: all 0.25s ease;
+  caret-color: var(--teal);
+}
+
+.mfa-input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(10,182,139,0.1);
+}
+
+.mfa-input.filled {
+  border-color: var(--teal);
+  background: rgba(10,182,139,0.03);
+}
+
+.mfa-resend {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--gray-500);
+}
+
+.mfa-resend a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mfa-resend a:hover {
+  text-decoration: underline;
+}
+
+/* ── KYC STEP ──────────────────────────────────────── */
+.kyc-container {
+  display: none;
+}
+
+.kyc-container.active {
+  display: block;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+.kyc-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(10,182,139,0.1) 0%, rgba(10,182,139,0.05) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.kyc-icon svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--teal);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.kyc-upload-area {
+  border: 2px dashed var(--gray-200);
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-bottom: 20px;
+}
+
+.kyc-upload-area:hover {
+  border-color: var(--teal);
+  background: rgba(10,182,139,0.02);
+}
+
+.kyc-upload-area.dragover {
+  border-color: var(--teal);
+  background: rgba(10,182,139,0.05);
+}
+
+.kyc-upload-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(10,182,139,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.kyc-upload-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--teal);
+  fill: none;
+  stroke-width: 2;
+}
+
+.kyc-upload-text {
+  font-size: 14px;
+  color: var(--gray-600);
+  margin-bottom: 4px;
+}
+
+.kyc-upload-text strong {
+  color: var(--teal);
+}
+
+.kyc-upload-hint {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+.kyc-types {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.kyc-type-btn {
+  flex: 1;
+  padding: 12px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 10px;
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  font-family: var(--font-body);
+}
+
+.kyc-type-btn.selected {
+  border-color: var(--teal);
+  background: rgba(10,182,139,0.04);
+}
+
+.kyc-type-btn:hover {
+  border-color: var(--teal);
+}
+
+.kyc-type-btn span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 2px;
+}
+
+.kyc-type-btn small {
+  font-size: 11px;
+  color: var(--gray-400);
+}
+
+/* ── SUCCESS STATE ─────────────────────────────────── */
+.success-container {
+  display: none;
+  text-align: center;
+}
+
+.success-container.active {
+  display: block;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+.success-checkmark {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  position: relative;
+}
+
+.success-checkmark .circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 32px rgba(10,182,139,0.35);
+}
+
+.success-checkmark .circle svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--white);
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.success-checkmark .check-path {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: drawCheck 0.6s 0.3s ease forwards;
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+.success-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.success-text {
+  font-size: 14px;
+  color: var(--gray-500);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border: 1.5px solid var(--teal);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--teal);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(10,182,139,0.06);
+  transform: translateY(-1px);
+}
+
+/* ── SHARED STEP TRANSITIONS ───────────────────────── */
+.step-content {
+  display: none;
+}
+
+.step-content.active {
+  display: block;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ────────────────────────────────────── */
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .left-panel {
+    width: 100%;
+    padding: 40px 32px;
+    min-height: auto;
+  }
+  .left-heading { font-size: 32px; }
+  .right-panel { padding: 36px 24px; }
+  .left-content { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .left-panel { padding: 32px 20px; }
+  .left-heading { font-size: 28px; }
+  .left-sub { font-size: 14px; }
+  .social-buttons { flex-direction: column; }
+  .form-row { flex-direction: column; gap: 0; }
+  .mfa-inputs { gap: 6px; }
+  .mfa-input { width: 44px; height: 54px; font-size: 20px; }
+  .kyc-types { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="left-content">
+      <div class="brand">
+        <div class="brand-icon">N</div>
+        <div class="brand-name">Nova Wealth</div>
+      </div>
+
+      <h1 class="left-heading">Build wealth<br>with <em>clarity</em></h1>
+      <p class="left-sub">Join thousands of investors using smart tools to grow, manage, and protect their financial future.</p>
+
+      <ul class="trust-list">
+        <li>
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          SEC-registered &amp; FINRA member
+        </li>
+        <li>
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Bank-level 256-bit encryption
+        </li>
+        <li>
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          $250K SIPC insurance on accounts
+        </li>
+        <li>
+          <span class="trust-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          No hidden fees — 0.25% advisory rate
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="form-container">
+
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <div class="step-dot active" data-step="1"></div>
+        <div class="step-connector" data-conn="1"></div>
+        <div class="step-dot" data-step="2"></div>
+        <div class="step-connector" data-conn="2"></div>
+        <div class="step-dot" data-step="3"></div>
+      </div>
+
+      <!-- STEP 1: Signup Form -->
+      <div class="step-content active" id="step1">
+        <h2 class="form-title">Create your account</h2>
+        <p class="form-subtitle">Start investing in under 3 minutes</p>
+
+        <div class="social-buttons">
+          <button class="social-btn" type="button">
+            <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="social-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Apple
+          </button>
+        </div>
+
+        <div class="divider"><span>or</span></div>
+
+        <form id="signupForm" autocomplete="off">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" placeholder="Alex" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" placeholder="Morgan" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="alex@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="+1 (555) 000-0000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="Min. 12 characters" required minlength="12">
+              <button type="button" class="password-toggle" onclick="togglePassword(this)">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I understand Nova Wealth does not provide tax advice.</label>
+          </div>
+
+          <button type="submit" class="btn-primary"><span>Create account</span></button>
+        </form>
+
+        <p class="login-link">Already have an account? <a href="#">Sign in</a></p>
+      </div>
+
+      <!-- STEP 2: MFA Verification -->
+      <div class="step-content" id="step2">
+        <div class="mfa-container active">
+          <div class="mfa-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h2 class="form-title">Verify your identity</h2>
+          <p class="form-subtitle">Enter the 6-digit code sent to<br><strong id="maskedEmail">a***@email.com</strong></p>
+
+          <div class="mfa-inputs" id="mfaInputs">
+            <input type="text" class="mfa-input" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code">
+            <input type="text" class="mfa-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+            <input type="text" class="mfa-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+            <input type="text" class="mfa-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+            <input type="text" class="mfa-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+            <input type="text" class="mfa-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+          </div>
+
+          <p class="mfa-resend">Didn't receive it? <a onclick="resendCode()">Resend code</a></p>
+
+          <div style="margin-top:24px">
+            <button class="btn-primary" id="mfaVerifyBtn" disabled onclick="verifyMFA()"><span>Verify</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: KYC / Document Upload -->
+      <div class="step-content" id="step3">
+        <div class="kyc-container active">
+          <div class="kyc-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h2 class="form-title">Identity verification</h2>
+          <p class="form-subtitle">Required by FINRA Rule 3310. Your documents are encrypted end-to-end.</p>
+
+          <div class="kyc-types">
+            <button class="kyc-type-btn selected" onclick="selectKycType(this)">
+              <span>Driver's License</span>
+              <small>Most common</small>
+            </button>
+            <button class="kyc-type-btn" onclick="selectKycType(this)">
+              <span>Passport</span>
+              <small>International</small>
+            </button>
+            <button class="kyc-type-btn" onclick="selectKycType(this)">
+              <span>State ID</span>
+              <small>Alternative</small>
+            </button>
+          </div>
+
+          <div class="kyc-upload-area" id="uploadArea">
+            <div class="kyc-upload-icon">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <p class="kyc-upload-text"><strong>Click to upload</strong> or drag and drop</p>
+            <p class="kyc-upload-hint">PNG, JPG, or PDF — Max 10MB</p>
+            <input type="file" id="fileInput" accept="image/*,.pdf" style="display:none">
+          </div>
+
+          <div style="margin-top:24px">
+            <button class="btn-primary" id="kycContinueBtn" disabled onclick="completeKYC()"><span>Continue</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="step-content" id="stepSuccess">
+        <div class="success-container active">
+          <div class="success-checkmark">
+            <div class="circle">
+              <svg viewBox="0 0 24 24"><path class="check-path" d="M6 12l4 4 8-8"/></svg>
+            </div>
+          </div>
+          <h2 class="success-title">Welcome aboard!</h2>
+          <p class="success-text">Your account has been created. You're all set to start your investment journey with Nova Wealth.</p>
+          <button class="btn-secondary" onclick="window.location.reload()">
+            Go to Dashboard
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+let currentStep = 1;
+const totalSteps = 3;
+
+// ── STEP NAVIGATION ──
+function goToStep(step) {
+  document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.step-dot').forEach(el => el.classList.remove('active', 'completed'));
+  document.querySelectorAll('.step-connector').forEach(el => el.classList.remove('active'));
+
+  if (step > totalSteps) {
+    document.getElementById('stepSuccess').classList.add('active');
+    document.querySelectorAll('.step-dot').forEach(el => el.classList.add('completed'));
+    document.querySelectorAll('.step-connector').forEach(el => el.classList.add('active'));
+    document.querySelector('.step-indicator').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('step' + step).classList.add('active');
+
+  document.querySelectorAll('.step-dot').forEach(dot => {
+    const s = parseInt(dot.dataset.step);
+    if (s < step) dot.classList.add('completed');
+    if (s === step) dot.classList.add('active');
+  });
+
+  document.querySelectorAll('.step-connector').forEach(conn => {
+    const c = parseInt(conn.dataset.conn);
+    if (c < step) conn.classList.add('active');
+  });
+
+  currentStep = step;
+}
+
+// ── SIGNUP FORM ──
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const masked = email.replace(/(.{2})(.*)(@.*)/, '$1' + '*'.repeat(Math.min(email.indexOf('@') - 2, 5)) + '$3');
+  document.getElementById('maskedEmail').textContent = masked;
+  goToStep(2);
+  setTimeout(() => document.querySelector('.mfa-input').focus(), 400);
+});
+
+// ── PASSWORD TOGGLE ──
+function togglePassword(btn) {
+  const input = btn.parentElement.querySelector('input');
+  const open = btn.querySelector('.eye-open');
+  const closed = btn.querySelector('.eye-closed');
+  if (input.type === 'password') {
+    input.type = 'text';
+    open.style.display = 'none';
+    closed.style.display = 'block';
+  } else {
+    input.type = 'password';
+    open.style.display = 'block';
+    closed.style.display = 'none';
+  }
+}
+
+// ── MFA AUTO-ADVANCE ──
+const mfaInputs = document.querySelectorAll('.mfa-input');
+
+mfaInputs.forEach((input, i) => {
+  input.addEventListener('input', function(e) {
+    const val = this.value.replace(/[^0-9]/g, '');
+    this.value = val;
+
+    if (val && i < mfaInputs.length - 1) {
+      mfaInputs[i + 1].focus();
+    }
+
+    if (val) {
+      this.classList.add('filled');
+    } else {
+      this.classList.remove('filled');
+    }
+
+    updateMfaBtn();
+  });
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Backspace' && !this.value && i > 0) {
+      mfaInputs[i - 1].focus();
+      mfaInputs[i - 1].value = '';
+      mfaInputs[i - 1].classList.remove('filled');
+      updateMfaBtn();
+    }
+    if (e.key === 'ArrowLeft' && i > 0) {
+      mfaInputs[i - 1].focus();
+    }
+    if (e.key === 'ArrowRight' && i < mfaInputs.length - 1) {
+      mfaInputs[i + 1].focus();
+    }
+  });
+
+  input.addEventListener('paste', function(e) {
+    e.preventDefault();
+    const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+    if (paste) {
+      for (let j = 0; j < Math.min(paste.length, 6); j++) {
+        mfaInputs[j].value = paste[j];
+        mfaInputs[j].classList.add('filled');
+      }
+      const focusIdx = Math.min(paste.length, 6) - 1;
+      if (focusIdx >= 0) mfaInputs[focusIdx].focus();
+    }
+    updateMfaBtn();
+  });
+
+  input.addEventListener('focus', function() {
+    this.select();
+  });
+});
+
+function updateMfaBtn() {
+  const allFilled = Array.from(mfaInputs).every(inp => inp.value.length === 1);
+  document.getElementById('mfaVerifyBtn').disabled = !allFilled;
+}
+
+function resendCode() {
+  const btn = document.querySelector('.mfa-resend a');
+  btn.textContent = 'Code sent!';
+  btn.style.pointerEvents = 'none';
+  setTimeout(() => {
+    btn.textContent = 'Resend code';
+    btn.style.pointerEvents = '';
+  }, 3000);
+}
+
+function verifyMFA() {
+  const btn = document.getElementById('mfaVerifyBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>Verifying…</span>';
+  setTimeout(() => {
+    goToStep(3);
+  }, 1200);
+}
+
+// ── KYC ──
+function selectKycType(btn) {
+  document.querySelectorAll('.kyc-type-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('fileInput');
+
+uploadArea.addEventListener('click', () => fileInput.click());
+
+uploadArea.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  uploadArea.classList.add('dragover');
+});
+
+uploadArea.addEventListener('dragleave', () => {
+  uploadArea.classList.remove('dragover');
+});
+
+uploadArea.addEventListener('drop', (e) => {
+  e.preventDefault();
+  uploadArea.classList.remove('dragover');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+
+fileInput.addEventListener('change', () => {
+  if (fileInput.files.length) handleFile(fileInput.files[0]);
+});
+
+function handleFile(file) {
+  uploadArea.innerHTML = `
+    <div class="kyc-upload-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <p class="kyc-upload-text" style="color:var(--navy)"><strong>${file.name}</strong></p>
+    <p class="kyc-upload-hint">${(file.size / 1024 / 1024).toFixed(2)} MB — Ready to upload</p>
+  `;
+  document.getElementById('kycContinueBtn').disabled = false;
+}
+
+function completeKYC() {
+  const btn = document.getElementById('kycContinueBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>Processing…</span>';
+  setTimeout(() => {
+    goToStep(4);
+  }, 1500);
+}
+</script>
+
+</body>
+</html>

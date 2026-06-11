@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Wealth — Support Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--teal:#0AB68B;--teal-light:#0dcaa0;--navy:#0B1F3A;--navy-deep:#07152b;--navy-light:#112d4e;
+--card:#0f2744;--card-hover:#132f50;--bg:#060e1a;--text:#e8edf5;--text-muted:#7a8ba7;
+--border:rgba(255,255,255,.06);--glass:rgba(255,255,255,.04);--glass-border:rgba(255,255,255,.08);
+--radius:12px;--radius-sm:8px;--radius-lg:16px;--sidebar-w:260px;
+}
+html{font-size:16px}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Instrument Serif',serif;font-weight:400}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ── Sidebar ── */
+.sidebar{
+width:var(--sidebar-w);min-height:100vh;padding:28px 18px;display:flex;flex-direction:column;gap:8px;
+background:linear-gradient(175deg,#0d2240 0%,#07152b 55%,#040d1a 100%);
+border-right:1px solid var(--border);position:fixed;left:0;top:0;z-index:100;
+}
+.sidebar .logo{display:flex;align-items:center;gap:10px;padding:0 10px;margin-bottom:28px}
+.logo-icon{
+width:36px;height:36px;border-radius:10px;
+background:linear-gradient(135deg,var(--teal),#07856a);display:flex;align-items:center;justify-content:center;
+font-family:'Instrument Serif',serif;font-size:20px;color:#fff;font-weight:700;
+box-shadow:0 0 18px rgba(10,182,139,.35);
+}
+.logo-text{font-family:'Instrument Serif',serif;font-size:1.25rem;color:#fff;letter-spacing:-.3px}
+.nav-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);padding:0 12px;margin:18px 0 8px}
+.nav-item{
+display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:10px;
+color:var(--text-muted);font-size:.85rem;cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-item.active{
+background:rgba(10,182,139,.1);color:var(--teal);
+box-shadow:inset 3px 0 0 var(--teal);
+}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;opacity:.7}
+.nav-item.active svg{opacity:1}
+.sidebar-footer{margin-top:auto;padding:16px 10px;border-top:1px solid var(--border)}
+.sidebar-footer .user-pill{display:flex;align-items:center;gap:10px}
+.avatar{
+width:38px;height:38px;border-radius:50%;
+background:linear-gradient(135deg,rgba(10,182,139,.5),rgba(10,182,139,.15),rgba(255,255,255,.08));
+border:1.5px solid rgba(10,182,139,.35);
+display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:#fff;
+backdrop-filter:blur(6px);position:relative;overflow:hidden;
+}
+.avatar::before{content:'';position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 60%);pointer-events:none}
+.user-info .name{font-size:.82rem;font-weight:500;color:#fff}
+.user-info .role{font-size:.68rem;color:var(--text-muted)}
+
+/* ── Main ── */
+.main{margin-left:var(--sidebar-w);flex:1;padding:32px 40px 60px;display:flex;flex-direction:column;gap:24px}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between}
+.topbar h1{font-size:1.75rem;color:#fff}
+
+/* Two-column layout */
+.support-grid{display:grid;grid-template-columns:320px 1fr;gap:20px;min-height:600px}
+
+/* ── Ticket List ── */
+.ticket-panel{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+display:flex;flex-direction:column;overflow:hidden;
+}
+.ticket-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.ticket-header h3{font-size:1rem;color:#fff}
+.ticket-list{flex:1;overflow-y:auto;padding:8px}
+.ticket-item{
+padding:14px 16px;border-radius:var(--radius-sm);cursor:pointer;transition:all .2s;
+margin-bottom:4px;border-left:3px solid transparent;
+}
+.ticket-item:hover{background:rgba(255,255,255,.03)}
+.ticket-item.active{background:rgba(10,182,139,.08);border-left-color:var(--teal)}
+.ticket-subject{font-size:.85rem;font-weight:600;color:#fff}
+.ticket-date{font-size:.7rem;color:var(--text-muted);margin-top:4px}
+.ticket-status{
+display:inline-block;padding:2px 8px;border-radius:100px;font-size:.65rem;font-weight:600;margin-top:6px;
+}
+.ticket-status.open{background:rgba(10,182,139,.15);color:var(--teal)}
+.ticket-status.resolved{background:rgba(255,255,255,.06);color:var(--text-muted)}
+.ticket-new{padding:12px 16px;border-top:1px solid var(--border)}
+.btn{
+padding:9px 20px;border-radius:10px;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:500;
+cursor:pointer;border:none;transition:all .25s;position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,transparent 50%);pointer-events:none;border-radius:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--teal),#07856a);color:#fff;box-shadow:0 4px 16px rgba(10,182,139,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(10,182,139,.4)}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass-border);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-full{width:100%;justify-content:center}
+
+/* ── Chat Panel ── */
+.chat-panel{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+display:flex;flex-direction:column;overflow:hidden;
+}
+.chat-header{padding:18px 20px;border-bottom:1px solid var(--border)}
+.chat-header h3{font-size:1rem;color:#fff}
+.chat-header .chat-sub{font-size:.72rem;color:var(--text-muted);margin-top:2px}
+.chat-messages{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.chat-msg{max-width:75%;padding:14px 18px;border-radius:16px;font-size:.82rem;line-height:1.6}
+.chat-msg.bot{background:rgba(255,255,255,.05);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:linear-gradient(135deg,var(--teal),#07856a);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-msg .msg-time{font-size:.65rem;color:var(--text-muted);margin-top:6px}
+.chat-msg.user .msg-time{color:rgba(255,255,255,.5)}
+.typing-indicator{
+align-self:flex-start;padding:14px 18px;border-radius:16px;
+background:rgba(255,255,255,.05);border:1px solid var(--border);
+display:none;gap:4px;align-items:center;
+}
+.typing-indicator span{
+width:6px;height:6px;border-radius:50%;background:var(--text-muted);
+animation:typing 1.4s infinite;
+}
+.typing-indicator span:nth-child(2){animation-delay:.2s}
+.typing-indicator span:nth-child(3){animation-delay:.4s}
+@keyframes typing{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.chat-input-row{
+padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:10px;
+background:rgba(0,0,0,.15);
+}
+.chat-input{
+flex:1;padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--glass-border);
+background:rgba(255,255,255,.04);color:#fff;font-family:'Sora',sans-serif;font-size:.82rem;
+outline:none;transition:border-color .2s;
+}
+.chat-input:focus{border-color:var(--teal)}
+.chat-input::placeholder{color:var(--text-muted)}
+
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0;padding:20px}.support-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ═══════ Sidebar ═══════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">Nova Wealth</div>
+  </div>
+  <span class="nav-label">Overview</span>
+  <a class="nav-item" href="dashboard.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </a>
+  <a class="nav-item" href="portfolio.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Portfolio
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    Transactions
+  </a>
+  <span class="nav-label">Planning</span>
+  <a class="nav-item" href="goals.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Goals
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Budgets
+  </a>
+  <span class="nav-label">Account</span>
+  <a class="nav-item" href="statements.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Statements
+  </a>
+  <a class="nav-item" href="notifications.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    Notifications
+  </a>
+  <a class="nav-item active" href="support.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Support
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.32 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Settings
+  </a>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="avatar">AO</div>
+      <div class="user-info">
+        <div class="name">Amara Osei</div>
+        <div class="role">Premium</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════ Main Content ═══════ -->
+<div class="main">
+
+  <div class="topbar">
+    <h1>Support Center</h1>
+  </div>
+
+  <div class="support-grid">
+
+    <!-- Ticket List -->
+    <div class="ticket-panel">
+      <div class="ticket-header">
+        <h3>My Tickets</h3>
+      </div>
+      <div class="ticket-list">
+        <div class="ticket-item active" onclick="selectTicket(this, 0)">
+          <div class="ticket-subject">How do I change my risk tolerance?</div>
+          <div class="ticket-date">Jun 8, 2026</div>
+          <span class="ticket-status open">Open</span>
+        </div>
+        <div class="ticket-item" onclick="selectTicket(this, 1)">
+          <div class="ticket-subject">Tax document question</div>
+          <div class="ticket-date">May 20, 2026</div>
+          <span class="ticket-status resolved">Resolved</span>
+        </div>
+      </div>
+      <div class="ticket-new">
+        <button class="btn btn-primary btn-full" onclick="newTicket()">+ New ticket</button>
+      </div>
+    </div>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel">
+      <div class="chat-header">
+        <h3 id="chat-title">How do I change my risk tolerance?</h3>
+        <div class="chat-sub">Ticket #TKT-20841 · Agent: Fatima Aliyu · <span style="color:var(--teal)">Online</span></div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg bot">
+          Hi Amara! I'm Nova Wealth support. How can I help you today?
+          <div class="msg-time">Jun 8, 10:00 AM</div>
+        </div>
+        <div class="chat-msg user">
+          I want to change my risk tolerance from Moderate to Aggressive. How do I do that?
+          <div class="msg-time">Jun 8, 10:02 AM</div>
+        </div>
+        <div class="chat-msg bot">
+          Great question! You can update your risk tolerance by going to <strong>Settings → Investment Profile → Risk Tolerance</strong>. Note that changing your risk profile will trigger a portfolio rebalance within 24 hours to align with your new allocation targets.
+          <div class="msg-time">Jun 8, 10:05 AM</div>
+        </div>
+      </div>
+      <div class="typing-indicator" id="typing">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" placeholder="Type a message..." id="chat-input" onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const tickets = [
+  {
+    title: 'How do I change my risk tolerance?',
+    meta: 'Ticket #TKT-20841 · Agent: Fatima Aliyu',
+    msgs: [
+      { role: 'bot', text: "Hi Amara! I'm Nova Wealth support. How can I help you today?", time: 'Jun 8, 10:00 AM' },
+      { role: 'user', text: 'I want to change my risk tolerance from Moderate to Aggressive. How do I do that?', time: 'Jun 8, 10:02 AM' },
+      { role: 'bot', text: "Great question! You can update your risk tolerance by going to <strong>Settings → Investment Profile → Risk Tolerance</strong>. Note that changing your risk profile will trigger a portfolio rebalance within 24 hours to align with your new allocation targets.", time: 'Jun 8, 10:05 AM' }
+    ]
+  },
+  {
+    title: 'Tax document question',
+    meta: 'Ticket #TKT-20820 · Agent: Ahmed Bello',
+    msgs: [
+      { role: 'user', text: "When will my 2025 1099-DIV be available?", time: 'May 20, 2:15 PM' },
+      { role: 'bot', text: "Your 2025 Form 1099-DIV is already available in Statements & Documents. You can download it from the Tax Documents section. It was generated on Jan 31, 2026.", time: 'May 20, 2:22 PM' },
+      { role: 'user', text: "Perfect, found it. Thank you!", time: 'May 20, 2:30 PM' },
+      { role: 'bot', text: "You're welcome! Let me know if you need anything else.", time: 'May 20, 2:31 PM' }
+    ]
+  }
+];
+
+let currentTicket = 0;
+
+function selectTicket(el, idx) {
+  document.querySelectorAll('.ticket-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentTicket = idx;
+  renderChat();
+}
+
+function renderChat() {
+  const t = tickets[currentTicket];
+  document.getElementById('chat-title').textContent = t.title;
+  const container = document.getElementById('chat-messages');
+  container.innerHTML = t.msgs.map(m =>
+    '<div class="chat-msg ' + m.role + '">' + m.text + '<div class="msg-time">' + m.time + '</div></div>'
+  ).join('');
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  tickets[currentTicket].msgs.push({ role: 'user', text: text, time: 'Just now' });
+  input.value = '';
+  renderChat();
+
+  const typing = document.getElementById('typing');
+  typing.style.display = 'flex';
+
+  setTimeout(() => {
+    typing.style.display = 'none';
+    tickets[currentTicket].msgs.push({
+      role: 'bot',
+      text: "Thanks for your message! A team member will get back to you shortly. In the meantime, you can check our <strong>Help Center</strong> for instant answers.",
+      time: 'Just now'
+    });
+    renderChat();
+  }, 2000);
+}
+
+function newTicket() {
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#112d4e,#0b1f3a);border:1px solid #0AB68B;border-radius:12px;padding:14px 22px;display:flex;align-items:center;gap:10px;font-size:.85rem;color:#fff;z-index:300;box-shadow:0 8px 32px rgba(10,182,139,.25);';
+  toast.textContent = 'New support ticket created';
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+</script>
+</body>
+</html>

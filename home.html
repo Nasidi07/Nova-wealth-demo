@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Wealth — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--teal:#0AB68B;--teal-light:#0dcaa0;--navy:#0B1F3A;--navy-deep:#07152b;--navy-light:#112d4e;
+--card:#0f2744;--card-hover:#132f50;--bg:#060e1a;--text:#e8edf5;--text-muted:#7a8ba7;
+--border:rgba(255,255,255,.06);--glass:rgba(255,255,255,.04);--glass-border:rgba(255,255,255,.08);
+--radius:12px;--radius-sm:8px;--radius-lg:16px;--sidebar-w:260px;
+}
+html{font-size:16px}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Instrument Serif',serif;font-weight:400}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ── Sidebar ── */
+.sidebar{
+width:var(--sidebar-w);min-height:100vh;padding:28px 18px;display:flex;flex-direction:column;gap:8px;
+background:linear-gradient(175deg,#0d2240 0%,#07152b 55%,#040d1a 100%);
+border-right:1px solid var(--border);position:fixed;left:0;top:0;z-index:100;
+}
+.sidebar .logo{display:flex;align-items:center;gap:10px;padding:0 10px;margin-bottom:28px}
+.logo-icon{
+width:36px;height:36px;border-radius:10px;
+background:linear-gradient(135deg,var(--teal),#07856a);display:flex;align-items:center;justify-content:center;
+font-family:'Instrument Serif',serif;font-size:20px;color:#fff;font-weight:700;
+box-shadow:0 0 18px rgba(10,182,139,.35);
+}
+.logo-text{font-family:'Instrument Serif',serif;font-size:1.25rem;color:#fff;letter-spacing:-.3px}
+.nav-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);padding:0 12px;margin:18px 0 8px}
+.nav-item{
+display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:10px;
+color:var(--text-muted);font-size:.85rem;cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-item.active{
+background:rgba(10,182,139,.1);color:var(--teal);
+box-shadow:inset 3px 0 0 var(--teal);
+}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;opacity:.7}
+.nav-item.active svg{opacity:1}
+.sidebar-footer{margin-top:auto;padding:16px 10px;border-top:1px solid var(--border)}
+.sidebar-footer .user-pill{display:flex;align-items:center;gap:10px}
+.avatar{
+width:38px;height:38px;border-radius:50%;
+background:linear-gradient(135deg,rgba(10,182,139,.5),rgba(10,182,139,.15),rgba(255,255,255,.08));
+border:1.5px solid rgba(10,182,139,.35);
+display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:#fff;
+backdrop-filter:blur(6px);position:relative;overflow:hidden;
+}
+.avatar::before{content:'';position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 60%);pointer-events:none}
+.user-info .name{font-size:.82rem;font-weight:500;color:#fff}
+.user-info .role{font-size:.68rem;color:var(--text-muted)}
+
+/* ── Main ── */
+.main{margin-left:var(--sidebar-w);flex:1;padding:32px 40px 60px;display:flex;flex-direction:column;gap:28px}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between}
+.topbar h1{font-size:1.75rem;color:#fff}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.btn{
+padding:9px 20px;border-radius:10px;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:500;
+cursor:pointer;border:none;transition:all .25s;position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,transparent 50%);pointer-events:none;border-radius:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--teal),#07856a);color:#fff;box-shadow:0 4px 16px rgba(10,182,139,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(10,182,139,.4)}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass-border);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ── KPI Cards ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi-card{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;
+display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;
+transition:transform .25s,box-shadow .25s;cursor:default;
+}
+.kpi-card::before{
+content:'';position:absolute;top:0;left:0;right:0;height:3px;
+background:linear-gradient(90deg,var(--teal),#07856a);opacity:0;transition:opacity .3s;
+}
+.kpi-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.kpi-card:hover::before{opacity:1}
+.kpi-label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px}
+.kpi-value{font-size:1.6rem;font-weight:600;color:#fff}
+.kpi-change{font-size:.78rem;display:flex;align-items:center;gap:4px}
+.kpi-change.up{color:var(--teal)}
+.kpi-change.down{color:#e85454}
+.kpi-icon{
+width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+background:rgba(10,182,139,.1);position:absolute;top:20px;right:20px;
+}
+.kpi-icon svg{width:20px;height:20px;color:var(--teal)}
+
+/* ── Chart Section ── */
+.chart-section{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.card{
+background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;overflow:hidden;
+}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-header h3{font-size:1.15rem;color:#fff}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.04);border-radius:8px;padding:3px}
+.tab{
+padding:6px 14px;border-radius:6px;font-size:.75rem;color:var(--text-muted);cursor:pointer;
+transition:all .2s;border:none;background:transparent;font-family:'Sora',sans-serif;
+}
+.tab.active{background:rgba(10,182,139,.15);color:var(--teal)}
+.tab:hover:not(.active){color:var(--text)}
+
+.chart-container{position:relative;height:220px;margin-top:8px}
+.chart-container svg{width:100%;height:100%}
+
+/* ── Transactions ── */
+.tx-list{display:flex;flex-direction:column;gap:2px}
+.tx-row{
+display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;
+transition:background .2s;cursor:default;
+}
+.tx-row:hover{background:linear-gradient(90deg,rgba(10,182,139,.08),rgba(10,182,139,.02))}
+.tx-icon{
+width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-size:.85rem;flex-shrink:0;
+}
+.tx-icon.deposit{background:rgba(10,182,139,.12);color:var(--teal)}
+.tx-icon.withdrawal{background:rgba(232,84,84,.1);color:#e85454}
+.tx-icon.dividend{background:rgba(110,130,255,.1);color:#6e82ff}
+.tx-details{flex:1;min-width:0}
+.tx-name{font-size:.82rem;font-weight:500;color:#fff}
+.tx-date{font-size:.7rem;color:var(--text-muted)}
+.tx-amount{font-size:.85rem;font-weight:600;text-align:right}
+.tx-amount.pos{color:var(--teal)}
+.tx-amount.neg{color:#e85454}
+
+/* ── Goals ── */
+.goals-list{display:flex;flex-direction:column;gap:16px}
+.goal-item{display:flex;flex-direction:column;gap:8px}
+.goal-top{display:flex;justify-content:space-between;align-items:center}
+.goal-name{font-size:.82rem;color:#fff}
+.goal-pct{font-size:.75rem;color:var(--teal)}
+.goal-bar{height:6px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden}
+.goal-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--teal),#07856a)}
+
+/* ── Pill Badge ── */
+.badge{
+display:inline-block;padding:3px 10px;border-radius:100px;font-size:.68rem;font-weight:500;
+}
+.badge-teal{background:rgba(10,182,139,.12);color:var(--teal)}
+.badge-blue{background:rgba(110,130,255,.12);color:#6e82ff}
+.badge-red{background:rgba(232,84,84,.12);color:#e85454}
+
+/* ── Modal ── */
+.modal-overlay{
+position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);
+display:flex;align-items:center;justify-content:center;z-index:200;
+opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{
+background:linear-gradient(175deg,#112d4e 0%,#0b1f3a 100%);border:1px solid var(--glass-border);
+border-radius:var(--radius-lg);padding:32px;width:440px;max-width:92vw;
+transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1)}
+.modal h3{font-size:1.35rem;color:#fff;margin-bottom:20px}
+.modal label{font-size:.75rem;color:var(--text-muted);display:block;margin-bottom:6px}
+.modal input{
+width:100%;padding:11px 14px;border-radius:var(--radius-sm);border:1px solid var(--glass-border);
+background:rgba(255,255,255,.04);color:#fff;font-family:'Sora',sans-serif;font-size:.85rem;
+transition:border-color .2s,box-shadow .2s;outline:none;
+}
+.modal input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,182,139,.18)}
+.modal-actions{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+
+/* ── Toast ── */
+.toast{
+position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#112d4e,#0b1f3a);
+border:1px solid var(--teal);border-radius:var(--radius);padding:14px 22px;
+display:flex;align-items:center;gap:10px;font-size:.85rem;color:#fff;z-index:300;
+transform:translateY(20px);opacity:0;transition:all .35s;pointer-events:none;
+box-shadow:0 8px 32px rgba(10,182,139,.25);
+}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.toast svg{width:18px;height:18px;color:var(--teal)}
+
+/* ── Responsive ── */
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.chart-section{grid-template-columns:1fr}}
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0;padding:20px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════ Sidebar ═══════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">Nova Wealth</div>
+  </div>
+  <span class="nav-label">Overview</span>
+  <a class="nav-item active" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Portfolio
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    Transactions
+  </a>
+  <span class="nav-label">Planning</span>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Goals
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Budgets
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.32 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Settings
+  </a>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="avatar">JK</div>
+      <div class="user-info">
+        <div class="name">James Kowalski</div>
+        <div class="role">Premium</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════ Main Content ═══════ -->
+<div class="main">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <h1>Good afternoon, James</h1>
+    <div class="topbar-right">
+      <button class="btn btn-ghost" id="btnNotifications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button class="btn btn-primary" id="btnDeposit">Deposit</button>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <span class="kpi-label">Portfolio Value</span>
+      <span class="kpi-value mono">$312,480</span>
+      <span class="kpi-change up">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        +12.6% YTD
+      </span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="kpi-label">Monthly Return</span>
+      <span class="kpi-value mono">+3.2%</span>
+      <span class="kpi-change up">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        +0.8% vs last month
+      </span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <span class="kpi-label">Goals Progress</span>
+      <span class="kpi-value">4 / 5</span>
+      <span class="kpi-change up">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        On track
+      </span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <span class="kpi-label">Cash Balance</span>
+      <span class="kpi-value mono">$24,860</span>
+      <span class="kpi-change down">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        -5.1% this quarter
+      </span>
+    </div>
+  </div>
+
+  <!-- Chart + Goals Row -->
+  <div class="chart-section">
+    <!-- Chart Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Portfolio Performance</h3>
+        <div class="tabs">
+          <button class="tab" data-range="1W">1W</button>
+          <button class="tab" data-range="1M">1M</button>
+          <button class="tab active" data-range="3M">3M</button>
+          <button class="tab" data-range="1Y">1Y</button>
+          <button class="tab" data-range="ALL">All</button>
+        </div>
+      </div>
+      <div class="chart-container">
+        <svg viewBox="0 0 700 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0AB68B"/>
+              <stop offset="100%" stop-color="#07856a"/>
+            </linearGradient>
+            <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0AB68B" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#0AB68B" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Grid lines -->
+          <line x1="0" y1="50" x2="700" y2="50" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="0" y1="100" x2="700" y2="100" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="0" y1="150" x2="700" y2="150" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <!-- Area -->
+          <path d="M0,160 C50,155 100,140 150,130 C200,120 250,100 300,90 C350,80 400,65 450,55 C500,50 550,40 600,30 C650,28 680,25 700,22 L700,200 L0,200 Z" fill="url(#areaGrad)"/>
+          <!-- Line -->
+          <path d="M0,160 C50,155 100,140 150,130 C200,120 250,100 300,90 C350,80 400,65 450,55 C500,50 550,40 600,30 C650,28 680,25 700,22" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" filter="url(#glow)" stroke-linecap="round"/>
+          <!-- Dot -->
+          <circle cx="700" cy="22" r="4" fill="#0AB68B" filter="url(#glow)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Goals Card -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Savings Goals</h3>
+      </div>
+      <div class="goals-list">
+        <div class="goal-item">
+          <div class="goal-top"><span class="goal-name">Emergency Fund</span><span class="goal-pct mono">100%</span></div>
+          <div class="goal-bar"><div class="goal-fill" style="width:100%"></div></div>
+        </div>
+        <div class="goal-item">
+          <div class="goal-top"><span class="goal-name">Vacation</span><span class="goal-pct mono">82%</span></div>
+          <div class="goal-bar"><div class="goal-fill" style="width:82%"></div></div>
+        </div>
+        <div class="goal-item">
+          <div class="goal-top"><span class="goal-name">New Car</span><span class="goal-pct mono">64%</span></div>
+          <div class="goal-bar"><div class="goal-fill" style="width:64%"></div></div>
+        </div>
+        <div class="goal-item">
+          <div class="goal-top"><span class="goal-name">Down Payment</span><span class="goal-pct mono">47%</span></div>
+          <div class="goal-bar"><div class="goal-fill" style="width:47%"></div></div>
+        </div>
+        <div class="goal-item">
+          <div class="goal-top"><span class="goal-name">Retirement</span><span class="goal-pct mono">28%</span></div>
+          <div class="goal-bar"><div class="goal-fill" style="width:28%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transactions -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Recent Transactions</h3>
+      <button class="btn btn-ghost" style="font-size:.75rem">View All</button>
+    </div>
+    <div class="tx-list">
+      <div class="tx-row">
+        <div class="tx-icon deposit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></div>
+        <div class="tx-details"><div class="tx-name">Payroll Deposit</div><div class="tx-date">Jun 1, 2026</div></div>
+        <span class="badge badge-teal">Deposit</span>
+        <div class="tx-amount pos mono">+$4,280.00</div>
+      </div>
+      <div class="tx-row">
+        <div class="tx-icon withdrawal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div class="tx-details"><div class="tx-name">Rent Payment</div><div class="tx-date">Jun 3, 2026</div></div>
+        <span class="badge badge-red">Withdrawal</span>
+        <div class="tx-amount neg mono">-$1,850.00</div>
+      </div>
+      <div class="tx-row">
+        <div class="tx-icon deposit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></div>
+        <div class="tx-details"><div class="tx-name">S&P 500 ETF — Dividend</div><div class="tx-date">Jun 5, 2026</div></div>
+        <span class="badge badge-teal">Deposit</span>
+        <div class="tx-amount pos mono">+$342.50</div>
+      </div>
+      <div class="tx-row">
+        <div class="tx-icon dividend"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="tx-details"><div class="tx-name">Growth Fund — Dividend</div><div class="tx-date">Jun 7, 2026</div></div>
+        <span class="badge badge-blue">Dividend</span>
+        <div class="tx-amount pos mono">+$128.75</div>
+      </div>
+      <div class="tx-row">
+        <div class="tx-icon withdrawal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div class="tx-details"><div class="tx-name">Groceries</div><div class="tx-date">Jun 9, 2026</div></div>
+        <span class="badge badge-red">Withdrawal</span>
+        <div class="tx-amount neg mono">-$186.30</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════ Deposit Modal ═══════ -->
+<div class="modal-overlay" id="depositModal">
+  <div class="modal">
+    <h3>Make a Deposit</h3>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <label for="depositAmount">Amount</label>
+        <input type="text" id="depositAmount" placeholder="$0.00" inputmode="decimal">
+      </div>
+      <div>
+        <label for="depositSource">From Account</label>
+        <input type="text" id="depositSource" value="Chase •••• 4821" readonly style="opacity:.6">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalConfirm">Confirm Deposit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ Toast ═══════ -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+  <span>Deposit confirmed — $<span id="toastAmount">0</span> added to your portfolio</span>
+</div>
+
+<script>
+// Modal
+const overlay = document.getElementById('depositModal');
+const btnDeposit = document.getElementById('btnDeposit');
+const btnCancel = document.getElementById('modalCancel');
+const btnConfirm = document.getElementById('modalConfirm');
+const toast = document.getElementById('toast');
+const toastAmount = document.getElementById('toastAmount');
+
+btnDeposit.addEventListener('click', () => overlay.classList.add('open'));
+btnCancel.addEventListener('click', () => overlay.classList.remove('open'));
+overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+
+btnConfirm.addEventListener('click', () => {
+  const val = document.getElementById('depositAmount').value.replace(/[^0-9.]/g, '');
+  if (val && parseFloat(val) > 0) {
+    toastAmount.textContent = parseFloat(val).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    overlay.classList.remove('open');
+    document.getElementById('depositAmount').value = '';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+});
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

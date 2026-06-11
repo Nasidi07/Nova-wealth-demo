@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Wealth — Notifications</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--teal:#0AB68B;--teal-light:#0dcaa0;--navy:#0B1F3A;--navy-deep:#07152b;--navy-light:#112d4e;
+--card:#0f2744;--card-hover:#132f50;--bg:#060e1a;--text:#e8edf5;--text-muted:#7a8ba7;
+--border:rgba(255,255,255,.06);--glass:rgba(255,255,255,.04);--glass-border:rgba(255,255,255,.08);
+--radius:12px;--radius-sm:8px;--radius-lg:16px;--sidebar-w:260px;
+--amber:#F59E0B;--red:#EF4444;--blue:#3B82F6;
+}
+html{font-size:16px}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Instrument Serif',serif;font-weight:400}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ── Sidebar ── */
+.sidebar{
+width:var(--sidebar-w);min-height:100vh;padding:28px 18px;display:flex;flex-direction:column;gap:8px;
+background:linear-gradient(175deg,#0d2240 0%,#07152b 55%,#040d1a 100%);
+border-right:1px solid var(--border);position:fixed;left:0;top:0;z-index:100;
+}
+.sidebar .logo{display:flex;align-items:center;gap:10px;padding:0 10px;margin-bottom:28px}
+.logo-icon{
+width:36px;height:36px;border-radius:10px;
+background:linear-gradient(135deg,var(--teal),#07856a);display:flex;align-items:center;justify-content:center;
+font-family:'Instrument Serif',serif;font-size:20px;color:#fff;font-weight:700;
+box-shadow:0 0 18px rgba(10,182,139,.35);
+}
+.logo-text{font-family:'Instrument Serif',serif;font-size:1.25rem;color:#fff;letter-spacing:-.3px}
+.nav-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);padding:0 12px;margin:18px 0 8px}
+.nav-item{
+display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:10px;
+color:var(--text-muted);font-size:.85rem;cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-item.active{
+background:rgba(10,182,139,.1);color:var(--teal);
+box-shadow:inset 3px 0 0 var(--teal);
+}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;opacity:.7}
+.nav-item.active svg{opacity:1}
+.sidebar-footer{margin-top:auto;padding:16px 10px;border-top:1px solid var(--border)}
+.sidebar-footer .user-pill{display:flex;align-items:center;gap:10px}
+.avatar{
+width:38px;height:38px;border-radius:50%;
+background:linear-gradient(135deg,rgba(10,182,139,.5),rgba(10,182,139,.15),rgba(255,255,255,.08));
+border:1.5px solid rgba(10,182,139,.35);
+display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:#fff;
+backdrop-filter:blur(6px);position:relative;overflow:hidden;
+}
+.avatar::before{content:'';position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 60%);pointer-events:none}
+.user-info .name{font-size:.82rem;font-weight:500;color:#fff}
+.user-info .role{font-size:.68rem;color:var(--text-muted)}
+
+/* ── Main ── */
+.main{margin-left:var(--sidebar-w);flex:1;padding:32px 40px 60px;display:flex;flex-direction:column;gap:24px;max-width:800px}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between}
+.topbar h1{font-size:1.75rem;color:#fff}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.btn{
+padding:9px 20px;border-radius:10px;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:500;
+cursor:pointer;border:none;transition:all .25s;position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,transparent 50%);pointer-events:none;border-radius:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--teal),#07856a);color:#fff;box-shadow:0 4px 16px rgba(10,182,139,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(10,182,139,.4)}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass-border);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* Filter tabs */
+.filter-tabs{display:flex;gap:4px;background:rgba(255,255,255,.04);border-radius:10px;padding:3px;width:fit-content}
+.tab{
+padding:8px 18px;border-radius:8px;font-size:.8rem;color:var(--text-muted);cursor:pointer;
+transition:all .2s;border:none;background:transparent;font-family:'Sora',sans-serif;font-weight:500;
+}
+.tab.active{background:rgba(10,182,139,.15);color:var(--teal)}
+.tab:hover:not(.active){color:var(--text)}
+
+/* Notification list */
+.notif-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.notif-header h2{font-size:1.3rem;color:#fff}
+.notif-count{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted);background:rgba(255,255,255,.06);padding:3px 10px;border-radius:100px;margin-left:10px}
+.notif-list{display:flex;flex-direction:column;gap:6px}
+.notif-item{
+display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:var(--radius);
+cursor:pointer;transition:all .2s;border-left:3px solid transparent;position:relative;
+}
+.notif-item:hover{background:rgba(255,255,255,.03)}
+.notif-item.unread{
+background:rgba(10,182,139,.04);border-left-color:var(--teal);
+}
+.notif-item.unread::after{
+content:'';position:absolute;top:20px;right:18px;width:8px;height:8px;
+border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(10,182,139,.5);
+}
+.notif-icon{
+width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+font-size:18px;flex-shrink:0;
+}
+.notif-icon.teal{background:rgba(10,182,139,.12);color:var(--teal)}
+.notif-icon.amber{background:rgba(245,158,11,.12);color:var(--amber)}
+.notif-icon.red{background:rgba(239,68,68,.12);color:var(--red)}
+.notif-icon.blue{background:rgba(59,130,246,.12);color:var(--blue)}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-size:.88rem;font-weight:600;color:#fff}
+.notif-desc{font-size:.78rem;color:var(--text-muted);margin-top:3px;line-height:1.5}
+.notif-time{font-size:.7rem;color:var(--text-muted);margin-top:6px;opacity:.7}
+.notif-item.read .notif-title{color:var(--text-muted)}
+
+/* Toast */
+.toast{
+position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#112d4e,#0b1f3a);
+border:1px solid var(--teal);border-radius:var(--radius);padding:14px 22px;
+display:flex;align-items:center;gap:10px;font-size:.85rem;color:#fff;z-index:300;
+transform:translateY(20px);opacity:0;transition:all .35s;pointer-events:none;
+box-shadow:0 8px 32px rgba(10,182,139,.25);
+}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.toast svg{width:18px;height:18px;color:var(--teal)}
+
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0;padding:20px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════ Sidebar ═══════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">Nova Wealth</div>
+  </div>
+  <span class="nav-label">Overview</span>
+  <a class="nav-item" href="dashboard.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </a>
+  <a class="nav-item" href="portfolio.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Portfolio
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    Transactions
+  </a>
+  <span class="nav-label">Planning</span>
+  <a class="nav-item" href="goals.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Goals
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Budgets
+  </a>
+  <span class="nav-label">Account</span>
+  <a class="nav-item" href="statements.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Statements
+  </a>
+  <a class="nav-item active" href="notifications.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    Notifications
+  </a>
+  <a class="nav-item" href="support.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Support
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.32 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Settings
+  </a>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="avatar">AO</div>
+      <div class="user-info">
+        <div class="name">Amara Osei</div>
+        <div class="role">Premium</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════ Main Content ═══════ -->
+<div class="main">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <h1>Notifications</h1>
+    <div class="topbar-right">
+      <button class="btn btn-ghost" onclick="markAllRead()">Mark all as read</button>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button class="tab active" onclick="filterNotifs('all', this)">All</button>
+    <button class="tab" onclick="filterNotifs('unread', this)">Unread</button>
+    <button class="tab" onclick="filterNotifs('alert', this)">Alerts</button>
+    <button class="tab" onclick="filterNotifs('update', this)">Updates</button>
+  </div>
+
+  <!-- Notification List -->
+  <div class="notif-list" id="notif-list">
+
+    <div class="notif-item unread" data-type="update" onclick="toggleRead(this)">
+      <div class="notif-icon teal">&#x1F514;</div>
+      <div class="notif-body">
+        <div class="notif-title">Portfolio rebalanced</div>
+        <div class="notif-desc">Your portfolio was automatically rebalanced. US Equities adjusted to 40% target allocation. $2,180 reallocated to bonds.</div>
+        <div class="notif-time">Jun 10, 2026 · 9:14 AM</div>
+      </div>
+    </div>
+
+    <div class="notif-item unread" data-type="update" onclick="toggleRead(this)">
+      <div class="notif-icon teal">&#x1F4B0;</div>
+      <div class="notif-body">
+        <div class="notif-title">Deposit of $1,500 confirmed</div>
+        <div class="notif-desc">Your auto-deposit of $1,500 from Chase •••• 4821 has been confirmed and invested into your portfolio.</div>
+        <div class="notif-time">Jun 5, 2026 · 2:30 PM</div>
+      </div>
+    </div>
+
+    <div class="notif-item" data-type="update" onclick="toggleRead(this)">
+      <div class="notif-icon teal">&#x1F3AF;</div>
+      <div class="notif-body">
+        <div class="notif-title">Home goal reached 40% milestone</div>
+        <div class="notif-desc">Congratulations! Your "Buy a Home" goal has reached 40% of its $250,000 target. Keep up the great work!</div>
+        <div class="notif-time">Jun 1, 2026</div>
+      </div>
+    </div>
+
+    <div class="notif-item" data-type="alert" onclick="toggleRead(this)">
+      <div class="notif-icon amber">&#x26A0;&#xFE0F;</div>
+      <div class="notif-body">
+        <div class="notif-title">Annual portfolio review reminder</div>
+        <div class="notif-desc">It's time for your annual portfolio review. Please schedule a call with your advisor to discuss your risk tolerance and goals.</div>
+        <div class="notif-time">May 28, 2026</div>
+      </div>
+    </div>
+
+    <div class="notif-item" data-type="update" onclick="toggleRead(this)">
+      <div class="notif-icon blue">&#x1F4CA;</div>
+      <div class="notif-body">
+        <div class="notif-title">Monthly performance report ready</div>
+        <div class="notif-desc">Your May 2026 performance report is now available. Your portfolio returned +2.4% this month, outperforming the benchmark by 0.3%.</div>
+        <div class="notif-time">May 25, 2026</div>
+      </div>
+    </div>
+
+    <div class="notif-item" data-type="update" onclick="toggleRead(this)">
+      <div class="notif-icon teal">&#x1F512;</div>
+      <div class="notif-body">
+        <div class="notif-title">Password changed successfully</div>
+        <div class="notif-desc">Your account password was updated. If you did not make this change, please contact support immediately.</div>
+        <div class="notif-time">May 20, 2026</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ Toast ═══════ -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+  <span id="toast-msg">All notifications marked as read</span>
+</div>
+
+<script>
+function toggleRead(item) {
+  item.classList.remove('unread');
+  updateCount();
+}
+
+function markAllRead() {
+  document.querySelectorAll('.notif-item.unread').forEach(item => {
+    item.classList.remove('unread');
+  });
+  updateCount();
+  showToast('All notifications marked as read');
+}
+
+function updateCount() {
+  const count = document.querySelectorAll('.notif-item.unread').length;
+  const el = document.querySelector('.notif-count');
+  if (el) {
+    el.textContent = count > 0 ? count + ' unread' : 'All read';
+  }
+}
+
+function filterNotifs(type, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.notif-item').forEach(item => {
+    if (type === 'all') {
+      item.style.display = '';
+    } else if (type === 'unread') {
+      item.style.display = item.classList.contains('unread') ? '' : 'none';
+    } else {
+      item.style.display = item.dataset.type === type ? '' : 'none';
+    }
+  });
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
